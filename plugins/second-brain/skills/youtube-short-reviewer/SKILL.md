@@ -27,13 +27,23 @@ Act as a strict judge who watches like a Shorts viewer: say what they feel and w
    - a prediction marked as a hypothesis
    - the top 3 fixes with the points each wins back
    - a corrected line for any inaccurate claim
+   - if a real curve exists: opening loss, sharp drops (with shot and line), steady loss
 
    Add one row to `<episode>/review/score-log.md` (date, version, GRS, a blank column for real "viewed vs swiped" and "avg % viewed").
 7. **Save to the vault** (if reachable): add a dated line to the project note's `## Log`, e.g. `- 2026-11-07 EP1 v7 GRS 54/100: pacing (23% dead air, 44% static); see review/v7/GRS-report.md`.
 8. **Reply** in the user's language (English or Thai): the score, a short section table, how the viewer feels, the top 3 fixes and where the files are. Don't recap the steps.
 
 ## Calibration
-When the user gives real YouTube Analytics numbers for a posted video, add them to `score-log.md`. Once there are 3 or more posted videos, compare GRS with the real retention. Suggest re-weighting the rubric items that don't predict the real numbers, and edit the rubric only after the user approves.
+When the user gives real YouTube Analytics numbers for a posted video, add them to `score-log.md`.
+
+When a real retention curve exists for a posted video (from browser-channel-stats or a YouTube Studio retention download), read three numbers from it and add them to `score-log.md` next to GRS:
+- **Opening loss:** percent still watching at 0 s minus at 3 s. YouTube's "viewed vs swiped" is the same signal, so record both.
+- **Sharp drops:** the 1-3 steepest single drops after 3 s. Use `versions/vN/story/shots.json` timings to name the shot and line playing at each one.
+- **Steady loss:** the average drop per second between the first sharp drop and the last 5 s, leaving out the outro.
+
+Then compare: opening loss against the GRS hook items, sharp drops against the moments the report flagged in "What the viewer feels", steady loss against the pacing items. When suggesting a re-weight, say which of the three the item failed to predict.
+
+Once there are 3 or more posted videos, compare GRS with the real retention. Suggest re-weighting the rubric items that don't predict the real numbers, and edit the rubric only after the user approves.
 
 ## Rules
 - No opinion without evidence. "Boring here" must cite a static stretch, a voice gap or a missing change.

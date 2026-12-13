@@ -32,14 +32,16 @@ Gives the user 5 ranked product candidates for the next episode. The ranking res
    - **YouTube API**, if the laptop is reachable and `YOUTUBE_API_KEY` is in the Youtube folder's `.env`. Run `python scripts/yt_stats.py --env <Youtube>/.env <video ids>`. The video ids come from `## Posted episodes`. You get views, likes, comment count and the top comments.
    - Save new numbers to the project note's `## Posted episodes` table (create it if missing):
      `| EP | platform | url/id | posted | views | avg % viewed | viewed vs swiped | likes | comments | checked |`
+   - When 4 or more episodes are posted on one platform, add each episode's views divided by that platform's median as a `x median` note. Compare episodes on this, not on raw views, since early episodes had fewer followers.
    - **Comments are topic gold.** Note which products, menus or questions people mention.
 3. **Fresh research** (web, recent): Shopee Thailand best-sellers and campaigns (next double-date sale), seasonal needs (hot season, PM2.5, rainy season, school term, festivals), trending everyday-product questions in Thai. Prefer primary sources and note URLs.
+   - **Outliers in the niche.** Find 3-5 Thai channels that explain everyday products or science in Shorts (vidIQ outliers or channel videos where the connector is there, otherwise the public channel page). Take at least 4 recent Shorts per channel, or skip that channel, because a usual number from 1-3 videos means nothing. For each Short, divide its views by that channel's median views. Keep the ones at 2x or more and note the product, the topic and how the first line opens. This says which ideas worked, not why: treat the hook shape as a guess.
 4. **Build the pool:**
    - the not-yet-made items from the "First 10" list
    - new ideas from research and comments
    - drop anything already made, and beauty result-claims (mechanism explainers only)
 5. **Score each idea 1-5** on the four things the user chose:
-   - **Audience fit:** like what got the best numbers or comments. With no posted data yet, use the GRS lessons: strong myth-bust hooks scored well.
+   - **Audience fit:** like what got the best numbers or comments. With no posted data yet, use the GRS lessons: strong myth-bust hooks scored well. An idea that matches a 2x-or-better outlier from step 3 (same product type or same question) can score one point higher, up to 5. Say which outlier.
    - **Shopee demand:** a top seller, decent price, commission potential. Links start at EP4, so for EP2-3 this is future value.
    - **Season / timing:** relevant within ~2-4 weeks of the likely post date.
    - **Animatable + myth-bust:** a clear "you think X, but actually Y" hook, and 2-3 inside "stations" that are easy to draw (moving parts, heat, air, light, electricity) without real footage.
@@ -49,6 +51,7 @@ Gives the user 5 ranked product candidates for the next episode. The ranking res
    - product + Shopee category
    - the science idea, plus 2-3 station ideas
    - why now
+   - outlier evidence (channel, views, x median), or "none found"
    - score breakdown
    - risk (claims to fact-check, hard visuals)
    Add a "Not picked" line for strong ideas that missed the top 5. Link the note from the project note (`## Log` line).
