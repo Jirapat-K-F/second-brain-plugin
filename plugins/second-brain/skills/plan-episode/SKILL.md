@@ -9,7 +9,7 @@ A pipeline from "what should we make next?" to "the approved script is ready to 
 
 ## Steps
 1. **Where are we?** Find the vault and the Youtube folder:
-   - Claude Code: `D:\MySecondBrain` and `C:\Users\jirap\Desktop\Personal\Youtube`.
+   - Claude Code: `D:\MySecondBrain` and `C:\Users\jirap\Desktop\Personal\vdo\science-of-things`.
    - Cowork: `$HOME/mnt/...` via `device_bash`.
    If they're unreachable, say so in one line and continue in offline mode: everything goes into this session's "Pending sync - <date>" artifact (see the two skills).
    Work out the next EP number from the project note's episode list and the `product/` folders.

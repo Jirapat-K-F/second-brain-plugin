@@ -8,14 +8,14 @@ description: Judge a YouTube Short like a viewer and score it 0-100 with the Gro
 Act as a strict judge who watches like a Shorts viewer: say what they feel and where they swipe away. Every claim must be grounded in evidence. The full rubric is in `references/grs-rubric.md`. Read it before scoring.
 
 ## Locations
-- YouTube project (Claude Code): `C:\Users\jirap\Desktop\Personal\Youtube`. Cowork: `$HOME/mnt/Youtube` via `device_bash`. Request that folder if it isn't connected.
+- YouTube project (Claude Code): `C:\Users\jirap\Desktop\Personal\vdo\science-of-things`. Cowork: `$HOME/mnt/vdo/science-of-things` via `device_bash`. Request that folder if it isn't connected.
 - Episode videos: `product\ep{x}-{name}\output\<episode>_vN-<style>.mp4`. The clean voice track is `versions\vN\timeline\tts_clean.wav`, and the script is `versions\vN\input\voice_script.json` plus `versions\vN\story\shots.json`.
 - Vault: `D:\MySecondBrain` (Cowork: `$HOME/mnt/MySecondBrain`). The project note is `40-Projects/science-of-everyday-things.md`.
 
 ## Workflow
 1. **Pick the video.** Use the version the user names. Otherwise use the newest `vN` in `output\`. Read the project's `CLAUDE.md` episode rules (length, formula, link rules for this episode) so the judgement uses the user's own rules.
 2. **Measure.** Run the metrics script on the machine that has the video:
-   - Use the project's copy if it exists: `python tools/grounded_metrics.py <video> --voice <tts_clean.wav> --out <episode>/review/vN/metrics.json`.
+   - Use the project's copy if it exists: `python ../tools/grounded_metrics.py <video> --voice <tts_clean.wav> --out <episode>/review/vN/metrics.json`.
    - Otherwise copy `scripts/grounded_metrics.py` from this skill and run that. It needs ffmpeg, ffprobe and Python 3.
 3. **Look.** In `<episode>/review/vN/`, make two contact sheets with ffmpeg and view them (stage them to the container if needed): 4 fps for 0-4 s (`hook_0-4s.png`) and 1 fps for the whole video (`full_1fps.png`), each frame with a timestamp. Check the caption position by measuring where the white caption pixels sit (as a % of the height).
 4. **Check facts.** List each factual claim in the script, then search the vault first and the web second. Cite a source for each claim, or flag it as imprecise.

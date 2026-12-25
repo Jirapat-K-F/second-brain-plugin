@@ -11,7 +11,7 @@ Gives the user 5 ranked product candidates for the next episode. The ranking res
 - **Vault:** Claude Code `D:\MySecondBrain`. Cowork: `$HOME/mnt/MySecondBrain` via `device_bash`.
   - Project note: `40-Projects/science-of-everyday-things.md`.
   - Research: `20-Research/`.
-- **YouTube work folder (on the laptop):** Claude Code `C:\Users\jirap\Desktop\Personal\Youtube`. Cowork: `$HOME/mnt/Youtube`.
+- **YouTube work folder (on the laptop):** Claude Code `C:\Users\jirap\Desktop\Personal\vdo\science-of-things`. Cowork: `$HOME/mnt/vdo/science-of-things`.
   - `CLAUDE.md` has the episode rules.
   - `product/<ep>/review/score-log.md` has predicted GRS scores plus real numbers.
 - **Laptop unreachable** (no mounts in Cowork, `device_bash` fails): don't stop. Do the web research, then follow "Offline" at the end.
@@ -29,7 +29,7 @@ Gives the user 5 ranked product candidates for the next episode. The ranking res
      - the "Current status" section of `CLAUDE.md`
 2. **Audience data**, whatever exists:
    - **The user's own numbers.** If `## Posted episodes` is empty and no episode is marked posted, skip this question: there's nothing to ask about yet. Otherwise ask once with buttons: "Do you have new numbers to add?" Options: paste numbers / send screenshots / no new numbers. Read screenshots of YouTube Studio, TikTok or FB insights.
-   - **YouTube API**, if the laptop is reachable and `YOUTUBE_API_KEY` is in the Youtube folder's `.env`. Run `python scripts/yt_stats.py --env <Youtube>/.env <video ids>`. The video ids come from `## Posted episodes`. You get views, likes, comment count and the top comments.
+   - **YouTube API**, if the laptop is reachable and `YOUTUBE_API_KEY` is in `vdo\.env`. Run `python scripts/yt_stats.py --env <Youtube>/../.env <video ids>`. The video ids come from `## Posted episodes`. You get views, likes, comment count and the top comments.
    - Save new numbers to the project note's `## Posted episodes` table (create it if missing):
      `| EP | platform | url/id | posted | views | avg % viewed | viewed vs swiped | likes | comments | checked |`
    - When 4 or more episodes are posted on one platform, add each episode's views divided by that platform's median as a `x median` note. Compare episodes on this, not on raw views, since early episodes had fewer followers.
@@ -48,14 +48,16 @@ Gives the user 5 ranked product candidates for the next episode. The ranking res
    Total = sum. Prefer variety: not 3 kitchen appliances in a row.
 6. **Write the top 5** to `20-Research/episode-candidates-YYYY-MM-DD.md` (`type: research`, `tags: [personal, youtube, episode-ideas]`, sources with dates). For each candidate:
    - Thai working title (the hook as a myth-bust, ≤ ~30 Thai chars)
-   - product + Shopee category
+   - product + Shopee category + price, sold count and commission %
+   - **Shopee affiliate link** (`https://s.shopee.co.th/...`) — see step 6a
    - the science idea, plus 2-3 station ideas
    - why now
    - outlier evidence (channel, views, x median), or "none found"
    - score breakdown
    - risk (claims to fact-check, hard visuals)
    Add a "Not picked" line for strong ideas that missed the top 5. Link the note from the project note (`## Log` line).
-7. **Show the user** the 5 as buttons (AskUserQuestion: title + score + one-line why). The tool shows at most 4 options, so put #1-4 as buttons, name #5 in the question text ("type it in Other"), and include the note's path. Record the pick in the note (`picked:` line) and in the project note's episode list.
+6a. **Get the affiliate link for every top-5 product** (all 5, not only the pick). In the user's browser, on the Shopee Affiliate page `https://affiliate.shopee.co.th/offer/product_offer`: find the exact listing (search box "ค้นหาสินค้าช้อปปี้ทั้งหมด" if it isn't on the open tab), click its **เอา ลิงก์** button, read the short link from the dialog's text box (`s.shopee.co.th/...`, read it exactly — don't copy it from a screenshot), then close the dialog. Make sure the card you clicked is the listing you scored (same title, price, commission). Write each link into its candidate in the note, and give the price / commission as read that day. If the browser or the affiliate page isn't available, write `link: TODO` and add it to the user's to-do.
+7. **Show the user** the 5 as buttons (AskUserQuestion: title + score + one-line why). The tool shows at most 4 options, so put #1-4 as buttons, name #5 in the question text ("type it in Other"), and include the note's path. Record the pick in the note (`picked:` line, with its affiliate link) and in the project note's episode list (with the link too, so write-episode and the link-in-bio page can use it).
 
 ## Offline (laptop unreachable)
 Put everything in one artifact page for this session, titled "Pending sync - <date>":

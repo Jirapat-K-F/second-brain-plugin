@@ -37,6 +37,8 @@ FOLDER_TYPES = [
 ]
 VALID_TYPES = {"inbox", "session", "daily", "research", "experiment", "project", "review", "system"}
 ROOT_NAME_OK = {"CLAUDE.md", "Home.md", "README.md"}
+# review reports are named by ISO week, e.g. 2026-W50.md (capital W on purpose)
+WEEK_NAME_RE = re.compile(r"\A\d{4}-W\d{2}\.md\Z")
 LINK_RE = re.compile(r"!?\[\[([^\]\|#\^]+)(#[^\]\|]*)?(\|[^\]]*)?\]\]")
 FM_RE = re.compile(r"\A---\r?\n(.*?)\r?\n---\r?\n?", re.S)
 CODE_RE = re.compile(r"```.*?```|`[^`\n]*`", re.S)
@@ -143,7 +145,8 @@ def main():
     meta = {}
 
     for rel, full in notes.items():
-        with open(full, encoding="utf-8") as fh:
+        # utf-8-sig drops a leading BOM, so a BOM file is not mistaken for one without frontmatter
+        with open(full, encoding="utf-8-sig") as fh:
             text = fh.read()
         fm, body = parse_fm(text)
         meta[rel] = fm or {}
@@ -152,7 +155,11 @@ def main():
         is_root = "/" not in rel
         name = os.path.basename(rel)
 
-        if not (is_root and name in ROOT_NAME_OK) and (" " in name or name != name.lower()):
+        parent = os.path.basename(os.path.dirname(rel))
+        name_ok = ((is_root and name in ROOT_NAME_OK) or WEEK_NAME_RE.match(name)
+                   # a work project folder's own note keeps the folder's name, e.g. my-project/my-project.md
+                   or (rel.startswith("50-Work/") and name[:-3] == parent))
+        if not name_ok and (" " in name or name != name.lower()):
             report["bad_filename"].append(rel)
 
         if fm is None:
@@ -265,7 +272,14 @@ def main():
         daily_dir = "50-Work/Daily" if rel.startswith("50-Work/") else "10-Sessions/Daily"
         daily = f"{daily_dir}/{d}.md"
         stem = os.path.basename(rel)[:-3]
-        if daily not in notes or f"[[{stem}" not in open(notes[daily], encoding="utf-8").read():
+        # accept [[stem]] or a path link such as [[my-project/2026-10-05|...]] (names repeat across projects)
+        paths = {stem}
+        if rel.startswith("50-Work/"):
+            paths.add(rel[len("50-Work/"):-3])
+        paths.add(rel[:-3])
+        daily_text = open(notes[daily], encoding="utf-8-sig").read() if daily in notes else ""
+        if not any(f"[[{p}]]" in daily_text or f"[[{p}|" in daily_text or f"[[{p}#" in daily_text
+                   for p in paths):
             report["daily_missing_session_link"].append({"session": rel, "daily": daily,
                                                          "time": fm.get("time", "")})
 

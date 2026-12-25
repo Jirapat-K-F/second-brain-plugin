@@ -13,7 +13,7 @@ Input: one picked candidate (title + product + science idea, usually from an `ep
 ## Where things are
 Same as `pick-topics`:
 - **Vault:** `D:\MySecondBrain`; Cowork `$HOME/mnt/MySecondBrain` via `device_bash`.
-- **Youtube folder:** `C:\Users\jirap\Desktop\Personal\Youtube`; Cowork `$HOME/mnt/Youtube`.
+- **Youtube folder:** `C:\Users\jirap\Desktop\Personal\vdo\science-of-things`; Cowork `$HOME/mnt/vdo/science-of-things`.
 - If the laptop is unreachable, follow "Offline".
 
 ## 1. Load the lessons (they're why EP1 went from GRS 54 to 89)
